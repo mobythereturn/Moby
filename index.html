@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo Mini App</title>
+  <!-- SDK Telegram Mini Apps -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 16px; }
+    .card { padding:16px; border:1px solid #ddd; border-radius:12px; }
+    button { padding:12px 16px; border:0; border-radius:10px; font-weight:600; }
+  </style>
+</head>
+<body>
+  <h1>👋 Ciao da Mini App</h1>
+  <div class="card">
+    <p id="user">Caricamento utente…</p>
+    <button id="send">Invia “ok” al bot</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    tg?.ready();
+    tg?.expand(); // prova ad aprire full-screen
+
+    // Mostra il nome utente (se disponibile)
+    const u = tg?.initDataUnsafe?.user;
+    document.getElementById('user').textContent =
+      u ? Sei: ${u.first_name} ${u.last_name ?? ''} (@${u.username ?? ''}) : 'Utente non identificato';
+
+    // Configura il MainButton in basso (nativo Telegram)
+    tg?.MainButton.setText('Conferma');
+    tg?.MainButton.onClick(() => tg.sendData(JSON.stringify({action:'confirm'})));
+    tg?.MainButton.show();
+
+    // Pulsante HTML classico (fa la stessa cosa)
+    document.getElementById('send').addEventListener('click', () => {
+      tg?.sendData(JSON.stringify({action:'ok'}));
+      tg?.close(); // opzionale: chiude la webview
+    });
+  </script>
+</body>
+</html>
